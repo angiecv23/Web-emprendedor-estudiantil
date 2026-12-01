@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <title>Dashboard emprendedor | UPN Emprende+</title>
+
+    <link rel="stylesheet" href="../css/colores.css">
+    <link rel="stylesheet" href="../css/estilos.css">
+    <link rel="stylesheet" href="../css/emprendedor.css">
+
+    <style>
+        .entrepreneur-dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 1.5rem;
+            align-items: stretch;
+        }
+
+        .entrepreneur-stat-card {
+            background: var(--surface, #ffffff);
+            border: 1px solid var(--border, #e2e8f0);
+            border-top: 3px solid var(--primary, #0b2545);
+            border-radius: 16px;
+            padding: 1.25rem 1.35rem;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            min-width: 0;
+        }
+
+        .entrepreneur-dashboard-stats .entrepreneur-stat-card:nth-child(2) {
+            border-top-color: #eab308;
+        }
+
+        .entrepreneur-dashboard-stats .entrepreneur-stat-card:nth-child(3) {
+            border-top-color: #f97316;
+        }
+
+        .entrepreneur-stat-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .entrepreneur-stat-top span:first-child {
+            font-weight: 600;
+            color: var(--text, #1e293b);
+        }
+
+        .entrepreneur-stat-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 34px;
+            height: 28px;
+            padding: 0 0.5rem;
+            border-radius: 8px;
+            background: var(--surface-soft, #f1f5f9);
+            color: var(--primary, #0b2545);
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .entrepreneur-stat-card strong {
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1.15;
+            color: var(--text-strong, #0f172a);
+        }
+
+        .entrepreneur-stat-card small {
+            color: var(--muted, #64748b);
+            font-size: 0.85rem;
+        }
+
+        .entrepreneur-dashboard-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        .entrepreneur-dashboard-card {
+            min-width: 0;
+        }
+
+        .entrepreneur-activity-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.85rem 0;
+            border-bottom: 1px solid var(--border, #e2e8f0);
+            min-width: 0;
+        }
+
+        .entrepreneur-activity-item:last-child {
+            border-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .entrepreneur-activity-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 999px;
+            background: var(--primary, #0b2545);
+            margin-top: 0.35rem;
+            flex-shrink: 0;
+        }
+
+        .entrepreneur-activity-content {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .entrepreneur-activity-content strong {
+            display: block;
+            line-height: 1.35;
+        }
+
+        .entrepreneur-activity-content p {
+            margin: 0.2rem 0 0.25rem;
+            font-size: 0.9rem;
+            color: var(--muted, #5c6b7a);
+            line-height: 1.35;
+        }
+
+        .entrepreneur-activity-content small {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--muted, #6c757d);
+        }
+
+        @media (max-width: 991.98px) {
+            .entrepreneur-dashboard-stats,
+            .entrepreneur-dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-layout">
+
+        <input class="mobile-menu-check" type="checkbox" id="mobile-menu-toggle" aria-label="Abrir menú de navegación">
+
+        <aside class="sidebar">
+            <div class="sidebar-brand d-flex align-items-center">
+                <div class="brand-square">UPN</div>
+                <strong>Emprende+</strong>
+            </div>
+
+            <p class="sidebar-label">Emprendedor</p>
+
+            <ul class="sidebar-menu nav flex-column">
+                <li>
+                    <a class="active" href="inicio.html" aria-current="page">
+                        <i class="bi bi-house-door menu-icon" aria-hidden="true"></i>
+                        Inicio
+                    </a>
+                </li>
+
+                <li>
+                    <a href="perfil-negocio.html">
+                        <i class="bi bi-shop menu-icon" aria-hidden="true"></i>
+                        Mi negocio
+                    </a>
+                </li>
+
+                <li>
+                    <a href="catalogo.html">
+                        <i class="bi bi-box-seam menu-icon" aria-hidden="true"></i>
+                        Mi catálogo
+                    </a>
+                </li>
+
+                <li>
+                    <a href="publicar-producto.html">
+                        <i class="bi bi-plus-circle menu-icon" aria-hidden="true"></i>
+                        Publicar producto
+                    </a>
+                </li>
+
+                <li>
+                    <a href="pedidos.html">
+                        <i class="bi bi-receipt menu-icon" aria-hidden="true"></i>
+                        Pedidos recibidos
+                    </a>
+                </li>
+
+                <li>
+                    <a href="reportar.html">
+                        <i class="bi bi-flag menu-icon" aria-hidden="true"></i>
+                        Mis reportes
+                    </a>
+                </li>
+
+                <li>
+                    <a href="cuenta.html">
+                        <i class="bi bi-person-circle menu-icon" aria-hidden="true"></i>
+                        Mi cuenta
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-bottom">
+                <a class="btn" href="../index.html">
+                    <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+                    Cerrar sesión
+                </a>
+            </div>
+        </aside>
+
+        <label class="mobile-menu-overlay" for="mobile-menu-toggle" aria-label="Cerrar menú"></label>
+
+        <header class="topbar">
+            <label class="mobile-menu-button" for="mobile-menu-toggle" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+
+            <div class="topbar-title">
+                Emprendedor · UPN Emprende+
+            </div>
+
+            <div class="topbar-user">
+                <span id="seller-header-name">Mi emprendimiento</span>
+                <div class="user-avatar">E</div>
+            </div>
+        </header>
+
+        <main class="panel-content">
+
+            <div class="panel-heading">
+                <div>
+                    <span class="eyebrow">Emprendedor / Resumen del negocio</span>
+
+                    <h1>Dashboard de mi negocio</h1>
+
+                    <p>
+                        Administra tus productos, supervisa tus pedidos
+                        y consulta el rendimiento de tu emprendimiento.
+                    </p>
+                </div>
+
+                <details class="accessibility">
+                    <summary>Accesibilidad · Modos visuales</summary>
+
+                    <div class="accessibility-menu">
+                        <strong>Selecciona una visualización</strong>
+
+                        <label>
+                            <input type="radio" name="modo" value="normal" id="modo-normal" checked>
+                            Normal
+                        </label>
+
+                        <label>
+                            <input type="radio" name="modo" value="deuteranopia" id="modo-deuteranopia">
+                            Deuteranopía
+                        </label>
+
+                        <label>
+                            <input type="radio" name="modo" value="protanopia" id="modo-protanopia">
+                            Protanopía
+                        </label>
+
+                        <label>
+                            <input type="radio" name="modo" value="tritanopia" id="modo-tritanopia">
+                            Tritanopía
+                        </label>
+
+                        <label>
+                            <input type="radio" name="modo" value="alto-contraste" id="modo-alto-contraste">
+                            Alto contraste
+                        </label>
+                    </div>
+                </details>
+            </div>
+
+            <section class="entrepreneur-dashboard-stats">
+
+                <article class="entrepreneur-stat-card">
+                    <div class="entrepreneur-stat-top">
+                        <span>Productos publicados</span>
+                        <span class="entrepreneur-stat-icon">PR</span>
+                    </div>
+                    <strong id="entrepreneur-total-products">0</strong>
+                    <small>Productos activos en tu catálogo</small>
+                </article>
+
+                <article class="entrepreneur-stat-card">
+                    <div class="entrepreneur-stat-top">
+                        <span>Pedidos recibidos</span>
+                        <span class="entrepreneur-stat-icon">PD</span>
+                    </div>
+                    <strong id="entrepreneur-total-orders">0</strong>
+                    <small>Total de pedidos registrados</small>
+                </article>
+
+                <article class="entrepreneur-stat-card">
+                    <div class="entrepreneur-stat-top">
+                        <span>Ventas completadas</span>
+                        <span class="entrepreneur-stat-icon">VT</span>
+                    </div>
+                    <strong id="entrepreneur-total-sales">S/ 0.00</strong>
+                    <small>Ingresos de pedidos completados</small>
+                </article>
+
+            </section>
+
+            <section class="entrepreneur-dashboard-grid">
+
+                <article class="entrepreneur-dashboard-card">
+                    <div class="entrepreneur-dashboard-heading">
+                        <div>
+                            <span class="eyebrow">Gestión de ventas</span>
+                            <h2>Pedidos recientes</h2>
+                            <p>Revisa los pedidos realizados por tus compradores.</p>
+                        </div>
+                        <a href="pedidos.html">Ver todos</a>
+                    </div>
+
+                    <div class="entrepreneur-order-list" id="entrepreneur-order-list">
+                        <p class="muted mb-0">Cargando pedidos...</p>
+                    </div>
+                </article>
+
+                <article class="entrepreneur-dashboard-card">
+                    <div class="entrepreneur-dashboard-heading">
+                        <div>
+                            <span class="eyebrow">Movimientos del negocio</span>
+                            <h2>Actividad reciente</h2>
+                            <p>Últimas novedades de tu emprendimiento.</p>
+                        </div>
+                    </div>
+
+                    <div class="entrepreneur-activity-list" id="entrepreneur-activity-list">
+                        <p class="muted mb-0">Cargando actividad...</p>
+                    </div>
+                </article>
+
+            </section>
+
+            <div class="entrepreneur-dashboard-footer">
+                <div>
+                    <h2>¿Tienes un nuevo producto?</h2>
+                    <p>Publícalo y permite que más estudiantes conozcan tu emprendimiento.</p>
+                </div>
+                <a href="publicar-producto.html" class="btn btn-blue">
+                    <i class="bi bi-plus-circle" aria-hidden="true"></i>
+                    Publicar producto
+                </a>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/core.js"></script>
+    <script src="../js/seller.js"></script>
+    <script src="../js/accessibility.js"></script>
+</body>
+
+</html>

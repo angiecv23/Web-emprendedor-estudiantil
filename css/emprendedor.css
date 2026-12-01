@@ -1,0 +1,1258 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+.panel-content {
+    width: calc(100% - var(--sidebar-width, 245px));
+    min-width: 0;
+    margin-left: var(--sidebar-width, 245px);
+    padding: calc(var(--topbar-height, 54px) + 34px) 36px 44px;
+}
+
+.panel-content > * {
+    min-width: 0;
+    width: 100%;
+    max-width: none;
+}
+
+.panel-content > .panel-heading {
+    width: 100%;
+    max-width: none;
+}
+
+.business-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+/* Superficies y tarjetas reutilizables */
+.surface-card,
+.business-profile,
+.publish-form,
+.cost-panel,
+.business-product,
+.order-card,
+.seller-order-card,
+.entrepreneur-stat-card,
+.entrepreneur-dashboard-card {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease,
+                background-color .25s ease, color .25s ease;
+}
+
+.surface-soft,
+.business-logo,
+.photo-upload,
+.seller-payment-proof,
+.seller-meeting-info,
+.seller-delivery-notice,
+.seller-meeting-form,
+.seller-message-list,
+.entrepreneur-dashboard-footer {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+}
+
+/* Campos de formulario compartidos */
+.panel-content .form-group,
+.form-group {
+    margin: 0;
+    min-width: 0;
+}
+
+.panel-content label,
+.form-label,
+.publish-form .form-group label,
+.cost-panel label,
+.seller-meeting-form label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.form-control,
+.publish-form input,
+.publish-form select,
+.publish-form textarea,
+.cost-panel input,
+.cost-panel select,
+.cost-row input,
+.business-contact input,
+.business-contact select,
+.business-contact textarea,
+.seller-meeting-form input,
+.seller-meeting-form select,
+.seller-meeting-form textarea,
+.seller-message-form input,
+.seller-message-form textarea,
+#seller-order-filter,
+#seller-profile-form input,
+#seller-profile-form select,
+#seller-profile-form textarea,
+#product-form input,
+#product-form select,
+#product-form textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    background: var(--field-bg);
+    color: var(--field-text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font: inherit;
+}
+
+.form-control:focus,
+.publish-form input:focus,
+.publish-form select:focus,
+.publish-form textarea:focus,
+.cost-panel input:focus,
+.cost-panel select:focus,
+.cost-row input:focus,
+.business-contact input:focus,
+.business-contact select:focus,
+.business-contact textarea:focus,
+.seller-meeting-form input:focus,
+.seller-meeting-form select:focus,
+.seller-meeting-form textarea:focus,
+.seller-message-form input:focus,
+.seller-message-form textarea:focus,
+#seller-order-filter:focus,
+#seller-profile-form input:focus,
+#seller-profile-form select:focus,
+#seller-profile-form textarea:focus,
+#product-form input:focus,
+#product-form select:focus,
+#product-form textarea:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.form-control::placeholder,
+.publish-form input::placeholder,
+.publish-form textarea::placeholder,
+.cost-panel input::placeholder,
+#seller-profile-form input::placeholder,
+#seller-profile-form textarea::placeholder,
+#product-form input::placeholder,
+#product-form textarea::placeholder {
+    color: var(--field-placeholder);
+    opacity: 1;
+}
+
+textarea.form-control,
+.publish-form textarea,
+.business-contact textarea,
+#seller-profile-form textarea,
+#product-form textarea {
+    min-height: 115px;
+    resize: vertical;
+}
+
+#meeting-reference {
+    min-height: 76px;
+}
+
+/* Estados y badges */
+.badge-status,
+.inventory-status,
+.order-status,
+.entrepreneur-order-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: fit-content;
+    max-width: 100%;
+    padding: 7px 11px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    text-align: center;
+}
+
+.status-danger,
+.inventory-status.out,
+.entrepreneur-status-danger {
+    background: var(--danger-bg);
+    color: var(--danger);
+    border-color: var(--danger);
+}
+
+.status-success,
+.inventory-status,
+.order-status.paid,
+.entrepreneur-status-delivered {
+    background: var(--success-bg);
+    color: var(--success);
+    border-color: var(--success);
+}
+
+.status-warning,
+.order-status.pending,
+.entrepreneur-status-pending {
+    background: var(--warning-bg);
+    color: var(--warning);
+    border-color: var(--warning);
+}
+
+.status-info,
+.entrepreneur-status-preparing {
+    background: var(--surface-soft);
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.order-status.delivered {
+    background: var(--secondary);
+    color: var(--secondary-text);
+    border-color: var(--secondary);
+}
+
+/* Perfil del negocio y contacto */
+.business-profile {
+    display: grid;
+    grid-template-columns: 210px minmax(0, 1fr);
+    gap: 25px;
+    width: 100%;
+    padding: 24px;
+    border-radius: 15px;
+}
+
+.business-logo {
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.business-logo img {
+    display: block;
+    width: 100%;
+    height: 165px;
+    object-fit: cover;
+    border-radius: 9px;
+}
+
+.business-data {
+    min-width: 0;
+}
+
+.business-data h2,
+.business-data h3,
+.business-data h4 {
+    color: var(--text-strong);
+}
+
+.business-data h2 {
+    margin-bottom: 12px;
+}
+
+.business-data p {
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.business-contact {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+}
+
+.business-contact .full-width {
+    grid-column: 1 / -1;
+}
+
+/* Publicación de productos, fotos y costos */
+.publish-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+    width: 100%;
+}
+
+.publish-form,
+.cost-panel {
+    width: 100%;
+    padding: 26px;
+    border-radius: 13px;
+}
+
+.publish-form h2,
+.cost-panel h2 {
+    margin-bottom: 18px;
+    color: var(--text-strong);
+}
+
+.publish-form p,
+.cost-panel p {
+    color: var(--muted);
+}
+
+.photo-upload {
+    padding: 22px;
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    text-align: center;
+}
+
+.photo-upload p,
+.photo-upload label {
+    color: var(--text);
+}
+
+.photo-upload input {
+    max-width: 100%;
+    margin-top: 12px;
+}
+
+.photo-preview {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.photo-preview img {
+    width: 100%;
+    height: 110px;
+    object-fit: cover;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.cost-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 125px;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.cost-summary {
+    margin-top: 22px;
+    padding-top: 18px;
+    color: var(--text);
+    border-top: 1px solid var(--border);
+}
+
+.cost-summary div {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.cost-summary .final-price {
+    color: var(--primary);
+    font-size: 21px;
+    font-weight: 900;
+}
+
+/* Catálogo de productos */
+.business-products {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+.business-product {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.business-product:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary);
+}
+
+.business-product img {
+    display: block;
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.business-product-info {
+    flex: 1;
+    min-width: 0;
+    padding: 16px;
+}
+
+.business-product-info h3 {
+    margin-bottom: 6px;
+    color: var(--text-strong);
+    overflow-wrap: anywhere;
+}
+
+.business-product-info p {
+    color: var(--muted);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.business-product-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    padding: 0 16px 16px;
+}
+
+.business-product-actions .btn {
+    flex: 1;
+    min-width: 100px;
+    padding: 10px;
+    font-size: 12px;
+}
+
+/* Dashboard del emprendedor */
+.entrepreneur-dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    width: 100%;
+    margin: 22px 0;
+}
+
+.entrepreneur-stat-card {
+    width: 100%;
+    min-width: 0;
+    padding: 21px;
+    border-top: 4px solid var(--primary);
+    border-radius: 13px;
+}
+
+.entrepreneur-stat-card:nth-child(2) { border-top-color: var(--secondary); }
+.entrepreneur-stat-card:nth-child(3) { border-top-color: var(--accent); }
+.entrepreneur-stat-card:nth-child(4) { border-top-color: var(--warning); }
+
+.entrepreneur-stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.entrepreneur-stat-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    background: var(--surface-soft);
+    color: var(--primary);
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.entrepreneur-stat-card > strong {
+    display: block;
+    margin: 13px 0 5px;
+    color: var(--text-strong);
+    font-size: 30px;
+    overflow-wrap: anywhere;
+}
+
+.entrepreneur-stat-card > small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.entrepreneur-dashboard-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(280px, 1fr);
+    align-items: start;
+    gap: 18px;
+    width: 100%;
+}
+
+.entrepreneur-dashboard-card {
+    min-width: 0;
+    padding: 22px;
+    border-radius: 14px;
+}
+
+.entrepreneur-dashboard-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.entrepreneur-dashboard-heading h2 {
+    margin: 5px 0;
+    color: var(--text-strong);
+    font-size: 18px;
+}
+
+.entrepreneur-dashboard-heading p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.entrepreneur-dashboard-heading > a {
+    flex-shrink: 0;
+    color: var(--link);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.entrepreneur-order-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 0;
+    border-top: 1px solid var(--border);
+}
+
+.entrepreneur-order-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.entrepreneur-order-info strong {
+    color: var(--text-strong);
+    font-size: 13px;
+}
+
+.entrepreneur-order-info span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.entrepreneur-activity-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.entrepreneur-activity-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 12px minmax(0, 1fr);
+    gap: 12px;
+    padding-bottom: 21px;
+}
+
+.entrepreneur-activity-item:last-child {
+    padding-bottom: 0;
+}
+
+.entrepreneur-activity-item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 12px;
+    bottom: 0;
+    left: 5px;
+    width: 2px;
+    background: var(--border);
+}
+
+.entrepreneur-activity-dot {
+    position: relative;
+    z-index: 1;
+    width: 11px;
+    height: 11px;
+    margin-top: 3px;
+    background: var(--surface);
+    border: 2px solid var(--primary);
+    border-radius: 50%;
+}
+
+.entrepreneur-activity-item strong {
+    color: var(--text-strong);
+    font-size: 12px;
+}
+
+.entrepreneur-activity-item p {
+    margin: 5px 0;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.entrepreneur-activity-item small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.entrepreneur-dashboard-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    margin-top: 20px;
+    padding: 21px 23px;
+    border-radius: 13px;
+}
+
+.entrepreneur-dashboard-footer h2 {
+    margin-bottom: 5px;
+    color: var(--text-strong);
+    font-size: 17px;
+}
+
+.entrepreneur-dashboard-footer p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.dashboard-order-item,
+.dashboard-activity-item {
+    min-width: 0;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.dashboard-order-item:last-child,
+.dashboard-activity-item:last-child {
+    border-bottom: 0;
+}
+
+.dashboard-order-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+}
+
+.dashboard-order-item strong,
+.dashboard-activity-item strong {
+    display: block;
+    color: var(--text-strong);
+    font-size: 13px;
+}
+
+.dashboard-order-item p,
+.dashboard-activity-item p {
+    margin: 5px 0;
+    color: var(--muted);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-order-item small,
+.dashboard-activity-item small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* Pedidos y mensajería del vendedor */
+.order-list {
+    display: grid;
+    gap: 16px;
+    width: 100%;
+}
+
+.order-card {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr) 160px 190px;
+    align-items: center;
+    gap: 18px;
+    min-width: 0;
+    padding: 18px;
+    border-radius: 12px;
+}
+
+.order-card img {
+    width: 100%;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 9px;
+}
+
+.order-details {
+    min-width: 0;
+}
+
+.order-details h3 {
+    margin-bottom: 6px;
+    color: var(--text-strong);
+}
+
+.order-details p {
+    color: var(--muted);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.order-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.order-actions .btn {
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+    font-size: 12px;
+}
+
+.seller-order-card {
+    display: grid;
+    gap: 18px;
+    min-width: 0;
+    padding: 22px;
+    border-radius: 14px;
+}
+
+.seller-order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+.seller-order-header h3 {
+    margin-bottom: 5px;
+    color: var(--text-strong);
+    font-size: 17px;
+}
+
+.seller-order-header p,
+.seller-order-details p {
+    margin: 5px 0;
+    color: var(--muted);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.seller-order-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 20px;
+}
+
+.seller-order-details strong {
+    color: var(--text-strong);
+}
+
+.seller-payment-proof,
+.seller-meeting-info,
+.seller-delivery-notice {
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.seller-payment-proof h4,
+.seller-meeting-info h4 {
+    margin-bottom: 9px;
+    color: var(--text-strong);
+    font-size: 14px;
+}
+
+.seller-payment-proof a {
+    color: var(--link);
+    font-size: 13px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.seller-meeting-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    padding: 17px;
+    border-radius: 10px;
+}
+
+.seller-meeting-form h4,
+.seller-meeting-form p,
+.seller-meeting-form button {
+    grid-column: 1 / -1;
+}
+
+.seller-meeting-form h4 {
+    margin: 0;
+    color: var(--text-strong);
+}
+
+.seller-order-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.seller-order-actions .btn {
+    min-width: 130px;
+}
+
+.seller-order-messages {
+    display: grid;
+    gap: 12px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+}
+
+.seller-order-messages h4 {
+    margin: 0;
+    color: var(--text-strong);
+    font-size: 15px;
+}
+
+.seller-message-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 260px;
+    overflow-y: auto;
+    padding: 12px;
+    border-radius: 10px;
+}
+
+.seller-message {
+    max-width: 85%;
+    padding: 11px 13px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.seller-message-own {
+    align-self: flex-end;
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+}
+
+.seller-message p {
+    margin: 0;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.seller-message small {
+    display: block;
+    margin-top: 6px;
+    font-size: 10px;
+    opacity: .8;
+}
+
+.seller-message-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+}
+
+.seller-delivery-notice {
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+#seller-order-filter {
+    max-width: 300px;
+    padding: 11px 12px;
+}
+
+.seller-empty-state {
+    padding: 28px 18px;
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    text-align: center;
+}
+
+/* Microinteracciones y toast */
+.app-ready .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    animation: upnReveal .55s ease forwards;
+    animation-delay: var(--reveal-delay, 0ms);
+}
+
+@keyframes upnReveal {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.product-card:hover,
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(13, 59, 102, .12);
+}
+
+.btn,
+.sidebar-menu a,
+.nav-links a {
+    transition: transform .18s ease, background-color .2s ease, color .2s ease, box-shadow .2s ease;
+}
+
+.btn:active {
+    transform: scale(.97);
+}
+
+.favorite-toggle {
+    padding: 7px;
+    background: transparent !important;
+    color: var(--muted);
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.favorite-toggle.is-favorite {
+    color: #d6336c;
+}
+
+.favorite-toggle.is-favorite i::before {
+    content: "\f415";
+}
+
+.app-toast {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 20000;
+    max-width: min(360px, calc(100vw - 32px));
+    padding: 13px 18px;
+    background: var(--nav-bg);
+    color: var(--nav-text);
+    border-radius: 12px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .2);
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+    transition: opacity .25s ease, transform .25s ease;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.app-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* Responsividad */
+@media (min-width: 951px) {
+    .app-layout {
+        display: block;
+        min-height: 100vh;
+    }
+
+    .sidebar {
+        position: fixed !important;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        z-index: 1100;
+        display: flex;
+        flex-direction: column;
+        width: var(--sidebar-width, 245px);
+        height: 100vh;
+        height: 100dvh;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .sidebar-bottom {
+        flex-shrink: 0;
+        margin-top: auto;
+        padding-top: 20px;
+    }
+
+    .topbar {
+        position: fixed;
+        top: 0;
+        left: var(--sidebar-width, 245px);
+        right: 0;
+        z-index: 1050;
+        width: calc(100% - var(--sidebar-width, 245px));
+        margin-left: 0;
+    }
+
+    .panel-content .form-card,
+    .panel-content .content-card,
+    .panel-content .business-profile,
+    .panel-content #seller-profile-form,
+    .panel-content #product-form {
+        width: 100%;
+        max-width: none;
+    }
+}
+
+@media (max-width: 1100px) {
+    .order-card {
+        grid-template-columns: 90px minmax(0, 1fr);
+    }
+
+    .order-card img {
+        height: 85px;
+    }
+
+    .order-status,
+    .order-actions {
+        grid-column: 1 / -1;
+    }
+
+    .order-actions {
+        flex-direction: row;
+    }
+
+    .order-actions .btn {
+        flex: 1;
+    }
+
+    .entrepreneur-dashboard-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .entrepreneur-dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 950px) {
+    html,
+    body {
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    .topbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1050;
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .panel-content {
+        width: 100%;
+        margin-left: 0;
+        padding: 84px 22px 30px;
+    }
+
+    .business-products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .business-profile {
+        grid-template-columns: 180px minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .business-logo img {
+        height: 150px;
+    }
+}
+
+@media (max-width: 700px) {
+    .panel-content {
+        padding: 78px 16px 26px;
+    }
+
+    .business-header,
+    .entrepreneur-dashboard-footer,
+    .entrepreneur-order-item,
+    .dashboard-order-item {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .business-header .btn,
+    .entrepreneur-dashboard-footer .btn,
+    .seller-order-actions .btn,
+    .seller-message-form button,
+    .order-actions .btn,
+    #seller-profile-form button[type="submit"],
+    #product-form button[type="submit"] {
+        width: 100%;
+    }
+
+    .business-profile,
+    .business-products,
+    .business-contact,
+    .entrepreneur-dashboard-stats,
+    .seller-order-details,
+    .seller-meeting-form,
+    .seller-message-form {
+        grid-template-columns: 1fr;
+    }
+
+    .business-profile {
+        gap: 16px;
+        padding: 16px;
+    }
+
+    .business-logo {
+        max-width: 100%;
+    }
+
+    .business-logo img {
+        height: 210px;
+    }
+
+    .business-data h2 {
+        font-size: 22px;
+    }
+
+    .publish-form,
+    .cost-panel {
+        padding: 17px;
+    }
+
+    .photo-upload {
+        padding: 15px;
+    }
+
+    .business-contact .full-width {
+        grid-column: auto;
+    }
+
+    .cost-row {
+        grid-template-columns: minmax(0, 1fr) 100px;
+        gap: 8px;
+    }
+
+    .cost-summary .final-price {
+        font-size: 18px;
+    }
+
+    .entrepreneur-stat-card,
+    .entrepreneur-dashboard-card {
+        padding: 17px;
+    }
+
+    .entrepreneur-dashboard-heading {
+        flex-wrap: wrap;
+    }
+
+    .seller-order-card {
+        padding: 15px;
+        gap: 14px;
+    }
+
+    .seller-meeting-form {
+        padding: 14px;
+    }
+
+    .seller-meeting-form h4,
+    .seller-meeting-form p,
+    .seller-meeting-form button {
+        grid-column: 1;
+    }
+
+    .seller-order-actions {
+        flex-direction: column;
+    }
+
+    .seller-message {
+        max-width: 95%;
+    }
+
+    #seller-order-filter {
+        max-width: 100%;
+    }
+
+    .order-card {
+        grid-template-columns: 75px minmax(0, 1fr);
+        gap: 11px;
+        padding: 13px;
+    }
+
+    .order-card img {
+        height: 75px;
+    }
+
+    .order-details h3 {
+        font-size: 14px;
+    }
+
+    .order-status,
+    .order-actions {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+    .panel-content {
+        padding: 78px 15px 26px;
+    }
+
+    #seller-profile-form,
+    #product-form {
+        gap: 15px;
+    }
+}
+
+@media (max-width: 380px) {
+    .panel-content {
+        padding: 76px 12px 24px;
+    }
+
+    .cost-row {
+        grid-template-columns: 1fr;
+    }
+
+    .business-product img {
+        height: 160px;
+    }
+
+    .order-card {
+        grid-template-columns: 1fr;
+    }
+
+    .order-card img {
+        width: 100%;
+        height: 170px;
+    }
+
+    .order-status,
+    .order-actions {
+        grid-column: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
