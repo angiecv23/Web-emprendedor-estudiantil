@@ -80,32 +80,45 @@ document.addEventListener("DOMContentLoaded", () => {
         const modalEl = $("#proofModal");
         const bodyEl = $("#proof-modal-body");
 
+        const proofStr = String(proofData);
+        const isPdf = proofStr.startsWith("data:application/pdf") || /\.pdf(\?|$)/i.test(proofStr);
         const isImage =
-            String(proofData).startsWith("data:image/") ||
-            /\.(png|jpe?g|webp|gif)(\?|$)/i.test(String(proofData));
+            proofStr.startsWith("data:image/") ||
+            /\.(png|jpe?g|webp|gif)(\?|$)/i.test(proofStr);
 
-        const contentHtml = isImage
+        const contentHtml = isPdf
             ? `
-                <div class="text-center">
-                    <img src="${escape(proofData)}"
-                        alt="Comprobante del pedido #${escape(order.id)}"
-                        style="max-width:100%;max-height:70vh;object-fit:contain;border-radius:10px;border:1px solid var(--border);">
-                </div>
-            `
-            : `
                 <div class="d-grid gap-2">
-                    <p class="mb-0">Comprobante adjunto del pedido <strong>#${escape(order.id)}</strong>.</p>
-                    <a href="${escape(proofData)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                    <iframe src="${escape(proofStr)}"
+                        title="Comprobante del pedido #${escape(order.id)}"
+                        style="width:100%;height:65vh;border:1px solid var(--border);border-radius:10px;"></iframe>
+                    <a href="${escape(proofStr)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
                         Abrir comprobante en nueva pestaña
                     </a>
                 </div>
-            `;
+            `
+            : isImage
+                ? `
+                    <div class="text-center">
+                        <img src="${escape(proofStr)}"
+                            alt="Comprobante del pedido #${escape(order.id)}"
+                            style="max-width:100%;max-height:70vh;object-fit:contain;border-radius:10px;border:1px solid var(--border);">
+                    </div>
+                `
+                : `
+                    <div class="d-grid gap-2">
+                        <p class="mb-0">Comprobante adjunto del pedido <strong>#${escape(order.id)}</strong>.</p>
+                        <a href="${escape(proofStr)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                            Abrir comprobante en nueva pestaña
+                        </a>
+                    </div>
+                `;
 
         if (modalEl && bodyEl && typeof bootstrap !== "undefined") {
             bodyEl.innerHTML = contentHtml;
             bootstrap.Modal.getOrCreateInstance(modalEl).show();
         } else {
-            window.open(proofData, "_blank", "noopener,noreferrer");
+            window.open(proofStr, "_blank", "noopener,noreferrer");
         }
     };
 
@@ -195,8 +208,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const s = String(order.status || "").toLowerCase();
         return (
             s.includes("completado") ||
-            s.includes("recepción confirmada") ||
-            s.includes("entregado")
+            s.includes("recepción confirmada")
         );
     };
 
@@ -968,13 +980,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const canCoordinate =
                 isPaid &&
-                !["completado", "pendiente de confirmación", "recepción confirmada"].some(s =>
+                !["completado", "entregado", "pendiente de confirmación", "recepción confirmada"].some(s =>
                     statusNormalized.includes(s)
                 );
 
             const canMarkDelivered =
-                (statusNormalized.includes("listo") || statusNormalized.includes("aceptado")) &&
+                isPaid &&
                 !statusNormalized.includes("entregado") &&
+                !statusNormalized.includes("pendiente de confirmación") &&
                 !statusNormalized.includes("completado");
 
             const schedule = getDefaultSchedule(5);
@@ -1132,18 +1145,31 @@ document.addEventListener("DOMContentLoaded", () => {
                     ` : ""}
 
                     ${canMarkDelivered ? `
-                        <div class="seller-order-actions">
+                        <div class="p-3 rounded d-flex flex-wrap justify-content-between align-items-center gap-3" style="background: var(--surface-soft); border: 1px solid var(--border);">
+                            <div>
+                                <h4 class="h6 mb-1">Confirmar entrega del pedido</h4>
+                                <p class="small text-muted mb-0">
+                                    Al confirmar, el estado cambiará a <strong>Entregado</strong> y el comprador podrá confirmar su recepción.
+                                </p>
+                            </div>
                             <button type="button"
                                 class="btn"
                                 data-mark-delivered="${escape(order.id)}">
+                                <i class="bi bi-check2-circle" aria-hidden="true"></i>
                                 Marcar como entregado
                             </button>
                         </div>
                     ` : ""}
 
-                    ${statusNormalized.includes("pendiente de confirmación") ? `
+                    ${statusNormalized.includes("entregado") || statusNormalized.includes("pendiente de confirmación") ? `
                         <p class="seller-delivery-notice mb-0">
-                            Ya registraste la entrega. Esperando la confirmación del comprador.
+                            El pedido figura como <strong>Entregado</strong>. Esperando que el comprador confirme su recepción.
+                        </p>
+                    ` : ""}
+
+                    ${statusNormalized.includes("completado") ? `
+                        <p class="seller-delivery-notice mb-0">
+                            El comprador ya confirmó la recepción. Pedido <strong>Completado</strong>.
                         </p>
                     ` : ""}
 
@@ -1292,7 +1318,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     onConfirm: () => {
                         if (!U.markOrderDelivered(id)) return;
 
-                        U.toast("Entrega registrada. Falta la confirmación del comprador.");
+                        U.toast("Pedido marcado como Entregado. Ahora el comprador puede confirmar su recepción.");
                         renderOrderDetail();
                     }
                 });

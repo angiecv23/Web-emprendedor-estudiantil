@@ -1,4 +1,3 @@
-
 (() => {
     "use strict";
 
@@ -137,10 +136,20 @@
                 }
             });
 
+            defaults.users.forEach(defaultUser => {
+                const exists = data.users.some(
+                    u => String(u.email || "").toLowerCase() === String(defaultUser.email).toLowerCase() &&
+                         u.role === defaultUser.role
+                );
+                if (!exists) {
+                    data.users.push(clone(defaultUser));
+                }
+            });
+
             if (!data.sellers || typeof data.sellers !== "object") {
                 data.sellers = {};
             }
-            
+
             Object.entries(defaults.sellers || {}).forEach(([sellerEmail, defaultSeller]) => {
                 data.sellers[sellerEmail] = {
                     ...clone(defaultSeller),
@@ -660,7 +669,7 @@
         if (!order ||
             order.sellerEmail !== session.email ||
             order.paymentStatus !== "Aprobado" ||
-            ["Completado", "Pago rechazado", "Cancelado"].includes(order.status)) {
+            ["Entregado", "Completado", "Pago rechazado", "Cancelado"].includes(order.status)) {
             toast("No puedes coordinar este pedido.");
             return false;
         }
@@ -787,22 +796,29 @@
         const data = read();
         const order = data.orders.find(o => o.id === orderId);
 
-        if (!order ||
-            order.sellerEmail !== session.email ||
-            order.meetingStatus !== "Aceptado" ||
-            order.status !== "Listo para recoger") {
-            toast("El comprador debe aceptar primero la coordinación.");
+        if (!order || order.sellerEmail !== session.email) {
+            toast("No se encontró el pedido.");
             return false;
         }
 
-        order.status = "Pendiente de confirmación";
+        if (order.paymentStatus !== "Aprobado") {
+            toast("Primero confirma que te llegó el pago.");
+            return false;
+        }
+
+        if (["Entregado", "Completado"].includes(order.status)) {
+            toast("Este pedido ya fue marcado como entregado.");
+            return false;
+        }
+
+        order.status = "Entregado";
         order.deliveredAt = new Date().toISOString();
 
         if (!write(data)) {
             return false;
         }
 
-        log("Entrega registrada: " + orderId, "Emprendedor");
+        log("Pedido marcado como entregado: " + orderId, "Emprendedor");
 
         return true;
     };
@@ -820,7 +836,7 @@
 
         if (!order ||
             order.buyer !== session.email ||
-            order.status !== "Pendiente de confirmación") {
+            !["Entregado", "Pendiente de confirmación"].includes(order.status)) {
             toast("No puedes confirmar este pedido.");
             return false;
         }
@@ -1026,6 +1042,7 @@
                     "Coordinación pendiente",
                     "Cambio de coordinación solicitado",
                     "Listo para recoger",
+                    "Entregado",
                     "Pendiente de confirmación"
                 ].includes(o.status)
             ).length,
