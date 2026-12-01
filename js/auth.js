@@ -106,7 +106,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const data = U.get();
 
-            if ((data.users || []).some(user => user.email.toLowerCase() === email)) {
+            if ((data.users || []).some(user => String(user.email || "").toLowerCase() === email)) {
                 U.toast("Este correo ya está registrado.");
                 return;
             }
@@ -141,13 +141,13 @@ document.addEventListener("DOMContentLoaded", () => {
                 active: true
             };
 
-            const success = U.update(data => {
-                data.users ||= [];
-                data.sellers ||= {};
-                data.users.push(user);
+            const updated = U.update(draft => {
+                draft.users ||= [];
+                draft.sellers ||= {};
+                draft.users.push(user);
 
                 if (role === "emprendedor") {
-                    data.sellers[email] = {
+                    draft.sellers[email] = {
                         businessName,
                         category: value(selects[2]) || "Otros",
                         description: value(form.querySelector("textarea")),
@@ -160,7 +160,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             });
 
-            if (success === false) {
+            if (!updated) {
                 U.toast("No se pudo completar el registro.");
                 return;
             }
@@ -186,7 +186,7 @@ document.addEventListener("DOMContentLoaded", () => {
             event.preventDefault();
 
             const email = value(
-                form.querySelector('input[type="email"], input[name="correo"]')
+                form.querySelector('input[type="email"], input[name="correo"], input[name="email"]')
             ).toLowerCase();
 
             const password = form.querySelector('input[type="password"]')?.value || "";
@@ -202,8 +202,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 return;
             }
 
-            const account = (U.get().users || []).find(
-                item => item.email.toLowerCase() === email && item.role === role
+            const users = U.get().users || [];
+            const account = users.find(
+                item => String(item.email || "").toLowerCase() === email && item.role === role
             );
 
             if (account && account.active === false) {
@@ -216,18 +217,16 @@ document.addEventListener("DOMContentLoaded", () => {
                 return;
             }
 
-            const user = account;
-
-            const success = U.update(data => {
-                data.session = {
-                    id: user.id,
-                    name: user.name,
-                    email: user.email,
-                    role: user.role
+            const updated = U.update(draft => {
+                draft.session = {
+                    id: account.id,
+                    name: account.name,
+                    email: account.email,
+                    role: account.role
                 };
             });
 
-            if (success === false) {
+            if (!updated) {
                 U.toast("No se pudo iniciar la sesión.");
                 return;
             }
