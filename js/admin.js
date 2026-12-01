@@ -50,6 +50,31 @@ document.addEventListener("DOMContentLoaded", () => {
         return list;
     };
 
+    const getSeverityBadge = severity => {
+        const value = String(severity || "Media").toLowerCase();
+        if (value === "alta") {
+            return `<span class="severity high"><i class="bi bi-exclamation-octagon-fill" aria-hidden="true"></i>Alta</span>`;
+        }
+        if (value === "baja") {
+            return `<span class="severity low"><i class="bi bi-info-circle-fill" aria-hidden="true"></i>Baja</span>`;
+        }
+        return `<span class="severity medium"><i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>Media</span>`;
+    };
+
+    const getStatusBadge = status => {
+        const value = String(status || "Pendiente").toLowerCase();
+        if (value === "atendido") {
+            return `<span class="order-status status-success">${escape(status || "Atendido")}</span>`;
+        }
+        if (value === "rechazado") {
+            return `<span class="order-status status-danger">${escape(status || "Rechazado")}</span>`;
+        }
+        if (value.includes("revisión") || value.includes("revision")) {
+            return `<span class="order-status status-info">${escape(status || "En revisión")}</span>`;
+        }
+        return `<span class="order-status status-warning">${escape(status || "Pendiente")}</span>`;
+    };
+
     // GESTIÓN DE CUENTAS
     if (file === "cuentas.html") {
         const tableWrap = document.querySelector(".table-wrap");
@@ -293,249 +318,6 @@ document.addEventListener("DOMContentLoaded", () => {
         renderAccounts();
     }
 
-    // GESTIÓN DE RECLAMOS
-    if (file === "reclamos.html") {
-        const defaultReclamos = [
-            {
-                id: "RPT-021",
-                type: "Precio falso",
-                reason: "Precio falso",
-                subject: "Brownies artesanales",
-                target: "Brownies artesanales",
-                description: "El precio publicado no coincide con el cobro realizado.",
-                user: "comprador@upn.pe",
-                sellerEmail: "emprendedor@upn.pe",
-                date: "09 nov 2026",
-                severity: "Alta",
-                status: "Pendiente",
-                response: "",
-                recipient: "vendedor",
-                adminMessage: ""
-            },
-            {
-                id: "RPT-020",
-                type: "Artículo prohibido",
-                reason: "Artículo prohibido",
-                subject: "Publicación de producto",
-                target: "Publicación de producto",
-                description: "Publicación restringida dentro del mercado estudiantil.",
-                user: "comprador@upn.pe",
-                sellerEmail: "emprendedor@upn.pe",
-                date: "09 nov 2026",
-                severity: "Alta",
-                status: "Pendiente",
-                response: "",
-                recipient: "vendedor",
-                adminMessage: ""
-            },
-            {
-                id: "RPT-019",
-                type: "Contenido ofensivo",
-                reason: "Contenido ofensivo",
-                subject: "Polo universitario",
-                target: "Polo universitario",
-                description: "Lenguaje o diseño inapropiado en la publicación.",
-                user: "comprador@upn.pe",
-                sellerEmail: "emprendedor@upn.pe",
-                date: "08 nov 2026",
-                severity: "Media",
-                status: "Pendiente",
-                response: "",
-                recipient: "comprador",
-                adminMessage: ""
-            }
-        ];
-
-        if (!(UPN.get().reports || []).length) {
-            UPN.update(database => {
-                if (!(database.reports || []).length) {
-                    database.reports = defaultReclamos;
-                }
-            });
-        }
-
-        const panelEditar = document.querySelector("#panel-editar-reclamo");
-        const form = document.querySelector("#form-reclamo");
-        const idInput = document.querySelector("#reclamo-id");
-        const motivoInput = document.querySelector("#reclamo-motivo");
-        const targetInput = document.querySelector("#reclamo-target");
-        const gravedadInput = document.querySelector("#reclamo-gravedad");
-        const estadoInput = document.querySelector("#reclamo-estado");
-        const destinatarioInput = document.querySelector("#reclamo-destinatario");
-        const mensajeInput = document.querySelector("#reclamo-mensaje");
-        const respuestaInput = document.querySelector("#reclamo-respuesta");
-        const tituloForm = document.querySelector("#form-reclamo-titulo");
-        const btnCancelar = document.querySelector("#btn-cancelar-edicion");
-
-        const countAtendidos = document.querySelector("#count-atendidos");
-        const countPorAtender = document.querySelector("#count-por-atender");
-        const countUrgentes = document.querySelector("#count-urgentes");
-
-        const cerrarEdicion = () => {
-            if (form) form.reset();
-            if (idInput) idInput.value = "";
-            if (panelEditar) panelEditar.hidden = true;
-        };
-
-        const actualizarStats = reports => {
-            const lista = reports || [];
-            const atendidos = lista.filter(r => r.status === "Atendido").length;
-            const porAtender = lista.filter(r => r.status !== "Atendido").length;
-            const urgentes = lista.filter(r =>
-                (r.severity || "").toLowerCase() === "alta" &&
-                r.status !== "Atendido"
-            ).length;
-
-            if (countAtendidos) countAtendidos.textContent = atendidos;
-            if (countPorAtender) countPorAtender.textContent = porAtender;
-            if (countUrgentes) countUrgentes.textContent = urgentes;
-        };
-
-        const renderReclamos = () => {
-            const reports = UPN.get().reports || [];
-            actualizarStats(reports);
-
-            if (!tbody) return;
-
-            tbody.innerHTML = reports.length
-                ? reports.map(report => {
-                    const discharges = getReportDischarges(report);
-                    const lastDischarge = discharges[discharges.length - 1];
-
-                    return `
-                        <tr data-id="${escape(report.id)}">
-                            <td>
-                                <a href="detalle-reporte.html?id=${encodeURIComponent(report.id)}">
-                                    ${escape(report.id)}
-                                </a>
-                            </td>
-                            <td>${escape(report.type || report.reason || "Sin motivo")}</td>
-                            <td>${escape(report.subject || report.target || "Sin asunto")}</td>
-                            <td>${escape(report.date || "Sin fecha")}</td>
-                            <td>${escape(report.severity || "Media")}</td>
-                            <td>
-                                ${escape(report.status || "Pendiente")} · ${escape(report.response || "Sin respuesta")}
-                                ${report.adminMessage ? `<br><small>Mensaje (${escape(report.recipient || "usuario")}): ${escape(report.adminMessage)}</small>` : ""}
-                                ${lastDischarge ? `<br><small class="text-danger"><strong>Descargo (${escape(lastDischarge.sender)}):</strong> ${escape(lastDischarge.text)}</small>` : ""}
-                            </td>
-                            <td>
-                                <div class="action-btns">
-                                    <button type="button" class="btn-row-edit" data-edit-reclamo="${escape(report.id)}">Editar</button>
-                                    <button type="button" class="btn-row-delete" data-delete-reclamo="${escape(report.id)}">Eliminar</button>
-                                </div>
-                            </td>
-                        </tr>
-                    `;
-                }).join("")
-                : '<tr><td colspan="7">No hay reclamos registrados.</td></tr>';
-        };
-
-        form?.addEventListener("submit", event => {
-            event.preventDefault();
-
-            const editId = idInput?.value.trim() || "";
-            if (!editId) return;
-
-            const type = motivoInput?.value.trim() || "";
-            const subject = targetInput?.value.trim() || "";
-            const severity = gravedadInput?.value || "Media";
-            const status = estadoInput?.value || "Pendiente";
-            const recipient = destinatarioInput?.value || "comprador";
-            const adminMessage = mensajeInput?.value.trim() || "";
-            const response = respuestaInput?.value.trim() || "";
-
-            if (!type || !subject) {
-                UPN.toast("Completa el motivo y el producto o usuario.");
-                return;
-            }
-
-            UPN.update(database => {
-                const currentReport = (database.reports || []).find(item => item.id === editId);
-                if (currentReport) {
-                    currentReport.type = type;
-                    currentReport.reason = type;
-                    currentReport.subject = subject;
-                    currentReport.target = subject;
-                    currentReport.severity = severity;
-                    currentReport.status = status;
-                    currentReport.recipient = recipient;
-                    currentReport.adminMessage = adminMessage;
-                    currentReport.response = response;
-                    currentReport.updatedAt = new Date().toISOString();
-                }
-
-                if (adminMessage) {
-                    database.messages ||= [];
-                    const targetEmail = recipient === "vendedor"
-                        ? (currentReport?.sellerEmail || currentReport?.target || "emprendedor@upn.pe")
-                        : (currentReport?.user || "comprador@upn.pe");
-
-                    database.messages.unshift({
-                        id: "MSG-" + Date.now(),
-                        reportId: editId,
-                        toRole: recipient,
-                        to: targetEmail,
-                        from: UPN.current()?.email || "Administrador",
-                        text: adminMessage,
-                        date: new Date().toLocaleString("es-PE")
-                    });
-                }
-            });
-
-            if (adminMessage) {
-                UPN.log(
-                    `Envió mensaje al ${recipient} por el reclamo ${editId}: "${adminMessage}"`,
-                    "Administrador"
-                );
-                UPN.toast(`Cambios guardados y mensaje enviado al ${recipient}.`);
-            } else {
-                UPN.log(`Actualizó el reclamo ${editId}`, "Administrador");
-                UPN.toast("Reclamo actualizado correctamente.");
-            }
-
-            cerrarEdicion();
-            renderReclamos();
-        });
-
-        document.addEventListener("click", event => {
-            const editBtn = event.target.closest("[data-edit-reclamo]");
-            if (editBtn) {
-                const editId = editBtn.dataset.editReclamo;
-                const item = (UPN.get().reports || []).find(r => r.id === editId);
-                if (!item) return;
-
-                if (idInput) idInput.value = item.id;
-                if (motivoInput) motivoInput.value = item.type || item.reason || "";
-                if (targetInput) targetInput.value = item.subject || item.target || "";
-                if (gravedadInput) gravedadInput.value = item.severity || "Media";
-                if (estadoInput) estadoInput.value = item.status || "Pendiente";
-                if (destinatarioInput) destinatarioInput.value = item.recipient || "comprador";
-                if (mensajeInput) mensajeInput.value = item.adminMessage || "";
-                if (respuestaInput) respuestaInput.value = item.response || "";
-                if (tituloForm) tituloForm.textContent = `Editar reclamo (${item.id})`;
-                if (panelEditar) panelEditar.hidden = false;
-                panelEditar?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-                return;
-            }
-
-            const deleteBtn = event.target.closest("[data-delete-reclamo]");
-            if (deleteBtn) {
-                const deleteId = deleteBtn.dataset.deleteReclamo;
-                UPN.update(database => {
-                    database.reports = (database.reports || []).filter(r => r.id !== deleteId);
-                });
-                UPN.log("Eliminó el reclamo " + deleteId, "Administrador");
-                UPN.toast("Reclamo eliminado correctamente.");
-                if (idInput?.value === deleteId) cerrarEdicion();
-                renderReclamos();
-            }
-        });
-
-        btnCancelar?.addEventListener("click", cerrarEdicion);
-
-        renderReclamos();
-    }
-
     // REPORTES
     if (file === "reportes.html") {
         const reports = UPN.get().reports || [];
@@ -547,89 +329,177 @@ document.addEventListener("DOMContentLoaded", () => {
                     return `
                         <tr>
                             <td>
-                                <a href="detalle-reporte.html?id=${encodeURIComponent(report.id)}">
+                                <a class="report-id" href="detalle-reporte.html?id=${encodeURIComponent(report.id)}">
                                     ${escape(report.id)}
                                 </a>
                             </td>
                             <td>${escape(report.type || report.reason || "Sin motivo")}</td>
                             <td>${escape(report.subject || report.target || "Sin asunto")}</td>
-                            <td>${escape(report.date || "Sin fecha")}</td>
+                            <td>${escape(formatDateLabel(report.date))}</td>
                             <td>
-                                <span class="status-label">${escape(report.status || "Pendiente")}</span>
-                                ${discharges.length ? `<br><small class="text-danger">${discharges.length} descargo(s)</small>` : ""}
+                                ${getSeverityBadge(report.severity)}
+                                <div class="mt-1">${getStatusBadge(report.status || "Pendiente")}</div>
+                                ${discharges.length ? `<small class="text-danger d-block mt-1"><strong>${discharges.length} descargo(s)</strong></small>` : ""}
                             </td>
                         </tr>
                     `;
                 }).join("")
-                : '<tr><td colspan="5">No hay reclamos registrados.</td></tr>';
+                : '<tr><td colspan="5">No hay reportes registrados.</td></tr>';
         }
     }
 
-    // DETALLE Y ATENCIÓN DE RECLAMOS
+    // DETALLE Y ATENCIÓN DE REPORTE
     if (file === "detalle-reporte.html") {
         const id = new URLSearchParams(location.search).get("id");
         const main = document.querySelector(".panel-content");
 
         const renderDetalle = () => {
             if (!main) return;
-            const report = (UPN.get().reports || []).find(item => item.id === id);
+            const db = UPN.get();
+            const report = (db.reports || []).find(item => String(item.id) === String(id));
+            const product = report?.productId
+                ? (db.products || []).find(p => String(p.id) === String(report.productId))
+                : null;
 
             let box = main.querySelector("#admin-report-detail-card");
             if (!box) {
                 box = document.createElement("section");
                 box.id = "admin-report-detail-card";
-                box.className = "content-card";
+                box.className = "mt-3";
                 main.append(box);
             }
 
             if (!report) {
-                box.innerHTML = "<p>No se encontró el reclamo seleccionado.</p>";
+                box.innerHTML = `
+                    <div class="content-card">
+                        <h2>Reporte no encontrado</h2>
+                        <p class="muted">No se encontró el reporte seleccionado.</p>
+                        <a href="reportes.html" class="btn">Volver a reportes</a>
+                    </div>
+                `;
                 return;
             }
 
             const discharges = getReportDischarges(report);
 
             box.innerHTML = `
-                <h2>Atención del reclamo</h2>
-                <p><strong>Código:</strong> ${escape(report.id)}</p>
-                <p><strong>Motivo:</strong> ${escape(report.type || report.reason || "Sin motivo")}</p>
-                <p><strong>Producto o asunto:</strong> ${escape(report.subject || report.target || "Sin asunto")}</p>
-                <p><strong>Descripción:</strong> ${escape(report.description || "")}</p>
-                <p><strong>Reportado por:</strong> ${escape(report.user || "Usuario")}</p>
-                ${report.reportedUser ? `<p><strong>Usuario reportado:</strong> ${escape(report.reportedUser)}</p>` : ""}
-                <p><strong>Fecha:</strong> ${escape(report.date || "Sin fecha")}</p>
-                <p><strong>Estado actual:</strong> ${escape(report.status || "Pendiente")}</p>
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <a href="reportes.html" class="btn btn-sm btn-outline">
+                        <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Volver a reportes
+                    </a>
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="report-id">#${escape(report.id)}</span>
+                        ${getSeverityBadge(report.severity)}
+                        ${getStatusBadge(report.status || "Pendiente")}
+                    </div>
+                </div>
 
-                <div class="my-3 p-3 rounded" style="background: var(--surface-soft, #f8fafc); border: 1px solid var(--border, #e2e8f0);">
-                    <h3 class="h6 mb-2">Descargos y mensajes recibidos (${discharges.length})</h3>
-                    ${discharges.length
-                        ? discharges.map(d => `
-                            <div class="p-2 mb-2 rounded" style="background: #fff5f5; border: 1px solid rgba(220,53,69,0.3); color: #58151c;">
-                                <strong>${escape(d.sender)}</strong>${d.role ? ` <span class="badge text-bg-danger ms-1">${escape(d.role)}</span>` : ""}
-                                <p class="mb-1 mt-1">${escape(d.text)}</p>
-                                ${d.date ? `<small class="text-muted">${escape(formatDateLabel(d.date))}</small>` : ""}
+                <div class="report-detail">
+                    <div>
+                        <article class="content-card mb-3">
+                            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 pb-3 mb-3 border-bottom">
+                                <div>
+                                    <span class="eyebrow">Expediente de moderación</span>
+                                    <h2 class="h4 mb-1">${escape(report.type || report.reason || "Sin motivo")}</h2>
+                                    <p class="muted mb-0">Asunto: <strong>${escape(report.subject || report.target || "Sin asunto")}</strong></p>
+                                </div>
+                                <small class="text-muted">${escape(formatDateLabel(report.date))}</small>
                             </div>
-                        `).join("")
-                        : "<p class='text-muted mb-0'>Aún no hay descargos enviados por el comprador o el emprendedor en este reporte.</p>"
-                    }
-                </div>
 
-                <div class="mb-3">
-                    <label for="report-status" class="form-label">Actualizar estado del reclamo</label>
-                    <select id="report-status" class="form-select">
-                        <option value="Pendiente">Pendiente</option>
-                        <option value="En revisión">En revisión</option>
-                        <option value="Atendido">Atendido</option>
-                        <option value="Rechazado">Rechazado</option>
-                    </select>
-                </div>
+                            <div class="mb-3">
+                                <h3 class="h6 text-uppercase text-muted mb-1">Descripción del incidente</h3>
+                                <p class="mb-0">${escape(report.description || "Sin descripción detallada.")}</p>
+                            </div>
 
-                <div class="mb-3">
-                    <label for="report-admin-response" class="form-label">Respuesta / solución para el usuario</label>
-                    <textarea id="report-admin-response" class="form-control" rows="3" placeholder="Escribe tu respuesta o resolución del caso...">${escape(report.response || report.adminMessage || "")}</textarea>
-                </div>
+                            <div class="row g-2 pt-2 border-top small">
+                                <div class="col-sm-6">
+                                    <strong>Reportado por:</strong> ${escape(report.user || "Usuario")}
+                                </div>
+                                ${report.reportedUser ? `
+                                    <div class="col-sm-6">
+                                        <strong>Usuario reportado:</strong> ${escape(report.reportedUser)}
+                                    </div>
+                                ` : ""}
+                                ${report.orderId ? `
+                                    <div class="col-sm-6">
+                                        <strong>Pedido asociado:</strong> #${escape(report.orderId)}
+                                    </div>
+                                ` : ""}
+                                ${report.attendedAt ? `
+                                    <div class="col-sm-6">
+                                        <strong>Última atención:</strong> ${escape(formatDateLabel(report.attendedAt))}
+                                    </div>
+                                ` : ""}
+                            </div>
+                        </article>
 
-                <button class="btn" id="save-report-status" type="button">Guardar atención</button>
+                        ${product ? `
+                            <article class="report-product mb-3">
+                                ${product.image
+                                    ? `<img src="${escape(product.image)}" alt="${escape(product.name)}">`
+                                    : `<div class="photo-upload">Sin foto</div>`
+                                }
+                                <div>
+                                    <span class="eyebrow">Producto vinculado</span>
+                                    <h3 class="h6 mb-1">${escape(product.name)}</h3>
+                                    <p class="mb-1">${escape(product.description || "")}</p>
+                                    <p class="mb-0"><strong>Emprendimiento:</strong> ${escape(product.seller || product.sellerEmail || "")}</p>
+                                </div>
+                            </article>
+                        ` : ""}
+
+                        <article class="report-evidence">
+                            <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                                <h3 class="h6 mb-0">
+                                    <i class="bi bi-chat-square-text me-1" aria-hidden="true"></i>
+                                    Descargos y mensajes (${discharges.length})
+                                </h3>
+                            </div>
+                            ${discharges.length
+                                ? discharges.map(d => `
+                                    <div class="admin-notice danger mb-2">
+                                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
+                                            <div>
+                                                <strong>${escape(d.sender)}</strong>
+                                                ${d.role ? `<span class="badge text-bg-danger ms-1">${escape(d.role)}</span>` : ""}
+                                            </div>
+                                            ${d.date ? `<small>${escape(formatDateLabel(d.date))}</small>` : ""}
+                                        </div>
+                                        <p class="mb-0">${escape(d.text)}</p>
+                                    </div>
+                                `).join("")
+                                : `<div class="admin-notice mb-0">Aún no hay descargos enviados por el comprador o el emprendedor en este reporte.</div>`
+                            }
+                        </article>
+                    </div>
+
+                    <aside class="admin-decision">
+                        <h2>Resolución del administrador</h2>
+                        <p>Actualiza el estado del caso y registra la respuesta que verá el usuario.</p>
+
+                        <div class="decision-action">
+                            <label for="report-status" class="form-label fw-bold small">Estado del reporte</label>
+                            <select id="report-status" class="form-select mb-2">
+                                <option value="Pendiente">Pendiente</option>
+                                <option value="En revisión">En revisión</option>
+                                <option value="Atendido">Atendido</option>
+                                <option value="Rechazado">Rechazado</option>
+                            </select>
+                        </div>
+
+                        <div class="decision-action">
+                            <label for="report-admin-response" class="form-label fw-bold small">Solución / Mensaje de seguimiento</label>
+                            <textarea id="report-admin-response" class="form-control mb-2" rows="4" placeholder="Escribe tu respuesta o resolución del caso...">${escape(report.response || report.adminMessage || "")}</textarea>
+                        </div>
+
+                        <div class="decision-action">
+                            <button class="btn" id="save-report-status" type="button">
+                                <i class="bi bi-check2-circle me-1" aria-hidden="true"></i>
+                                Guardar atención
+                            </button>
+                        </div>
+                    </aside>
+                </div>
             `;
 
             const select = box.querySelector("#report-status");
@@ -643,7 +513,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 let found = false;
 
                 UPN.update(database => {
-                    const currentReport = (database.reports || []).find(item => item.id === id);
+                    const currentReport = (database.reports || []).find(item => String(item.id) === String(id));
 
                     if (currentReport) {
                         currentReport.status = newStatus;
@@ -658,12 +528,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 });
 
                 if (!found) {
-                    UPN.toast("No se encontró el reclamo.");
+                    UPN.toast("No se encontró el reporte.");
                     return;
                 }
 
-                UPN.log("Atendió el reclamo " + id + ": " + newStatus, "Administrador");
-                UPN.toast("Atención del reclamo guardada correctamente.");
+                UPN.log("Atendió el reporte " + id + ": " + newStatus, "Administrador");
+                UPN.toast("Atención del reporte guardada correctamente.");
                 renderDetalle();
             });
         };
@@ -730,7 +600,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     </div>
                     <span class="admin-status">${escape(report.status)}</span>
                 </div>
-            `).join("") || "<p>No hay reclamos registrados.</p>";
+            `).join("") || "<p>No hay reportes registrados.</p>";
         }
     }
 });
