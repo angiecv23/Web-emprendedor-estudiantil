@@ -358,6 +358,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 <p><strong>Emprendimiento:</strong> ${escape(seller.businessName || product.seller || "UPN Emprende+")}</p>
                 <p><strong>Vendedor:</strong> ${escape(seller.name || "Estudiante emprendedor")}</p>
                 <p><strong>Sede:</strong> ${escape(getCampus(product))}</p>
+                ${seller.meetingPoint ? `<p><strong>Punto de entrega:</strong> ${escape(seller.meetingPoint)}</p>` : ""}
+                ${seller.yapeNumber ? `<p><strong>Yape:</strong> ${escape(seller.yapeNumber)}</p>` : ""}
             `;
         }
 

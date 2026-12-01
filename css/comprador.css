@@ -1144,6 +1144,70 @@
     display: none !important;
 }
 
+/* Resumen de compra y pago Yape */
+.payment-product {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 16px;
+    margin-top: 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface-soft);
+}
+
+.payment-product img {
+    width: 110px;
+    height: 110px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+}
+
+.payment-product h3 {
+    margin: 0 0 6px;
+    font-size: 18px;
+    color: var(--text-strong);
+}
+
+.payment-product p {
+    margin: 3px 0;
+    font-size: 14px;
+    color: var(--text);
+}
+
+.payment-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text-strong);
+}
+
+.yape-account {
+    padding: 16px;
+    margin: 12px 0;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface-soft);
+}
+
+.yape-account p {
+    margin: 4px 0;
+}
+
+.payment-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
 /* Responsividad */
 @media (max-width: 1100px) {
     .catalog-layout {
@@ -1452,6 +1516,16 @@
 
     .checkout-total {
         font-size: 17px;
+    }
+
+    .payment-product {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .payment-product img {
+        width: 100%;
+        height: 180px;
     }
 }
 

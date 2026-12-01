@@ -23,6 +23,14 @@
                 active: true
             },
             {
+                id: "USR-EMP-002",
+                name: "Arte UPN",
+                email: "arte@upn.pe",
+                password: "prueba123",
+                role: "emprendedor",
+                active: true
+            },
+            {
                 id: "ADM-001",
                 name: "Administrador",
                 email: "admin@upn.pe",
@@ -31,7 +39,30 @@
                 code: "ADM-001",
                 active: true
             }],
-        sellers: {},
+        sellers: {
+            "emprendedor@upn.pe": {
+                businessName: "Dulce Campus",
+                category: "Repostería",
+                description: "Postres y tortas caseras preparadas para estudiantes UPN.",
+                contactEmail: "emprendedor@upn.pe",
+                phone: "987654321",
+                yapeNumber: "987654321",
+                campus: "Los Olivos",
+                meetingPoint: "Cafetería principal",
+                meetingReference: "Cerca de las mesas centrales"
+            },
+            "arte@upn.pe": {
+                businessName: "Arte UPN",
+                category: "Artesanías",
+                description: "Piezas artesanales y decorativas hechas a mano.",
+                contactEmail: "arte@upn.pe",
+                phone: "912345678",
+                yapeNumber: "912345678",
+                campus: "Los Olivos",
+                meetingPoint: "Pabellón A",
+                meetingReference: "Entrada principal"
+            }
+        },
         products: [
             {
                 id: "p1",
@@ -109,6 +140,13 @@
             if (!data.sellers || typeof data.sellers !== "object") {
                 data.sellers = {};
             }
+            
+            Object.entries(defaults.sellers || {}).forEach(([sellerEmail, defaultSeller]) => {
+                data.sellers[sellerEmail] = {
+                    ...clone(defaultSeller),
+                    ...(data.sellers[sellerEmail] || {})
+                };
+            });
 
             if (!data.favoritesByUser || typeof data.favoritesByUser !== "object") {
                 data.favoritesByUser = {};
